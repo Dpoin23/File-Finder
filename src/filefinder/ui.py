@@ -299,6 +299,8 @@ class Launcher(_Window):
         try:
             self.attributes("-topmost", True)
         except tk.TclError:
+            # Some window managers do not support the topmost attribute; the
+            # window still works, so this is safe to ignore.
             pass
 
     def _focus_entry(self) -> None:
